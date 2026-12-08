@@ -13,8 +13,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run build
-npm start
 ```
+
+The static site is written to `out/`. `GITHUB_PAGES=true npm run build` is the GitHub Pages export: `basePath` and `assetPrefix` are `/Heyladies`, so assets resolve at [https://vidyutnager.github.io/Heyladies/](https://vidyutnager.github.io/Heyladies/). `.github/workflows/pages.yml` runs that build on every push to `main` and on manual dispatch, then deploys with GitHub Pages actions.
+
+Publishing runs from GitHub Actions once this workflow is on `main`.
 
 ## What is real
 

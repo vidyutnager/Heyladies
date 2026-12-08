@@ -6,6 +6,13 @@ import { inr } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { IconBag, IconHeart } from "./icons";
 
+function withBasePath(src: string) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  if (!basePath || !src.startsWith("/") || src.startsWith("//")) return src;
+  if (src === basePath || src.startsWith(`${basePath}/`)) return src;
+  return `${basePath}${src}`;
+}
+
 export function Photo({
   src,
   alt,
@@ -21,7 +28,7 @@ export function Photo({
 }) {
   return (
     <span className="photo">
-      <Image src={src} alt={alt} fill priority={priority} sizes={sizes} style={{ objectPosition: position }} />
+      <Image src={withBasePath(src)} alt={alt} fill priority={priority} sizes={sizes} style={{ objectPosition: position }} />
     </span>
   );
 }
